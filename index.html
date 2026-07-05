@@ -1,0 +1,268 @@
+<script>
+
+// ====== YOUR PHOTOS ======
+// Replace these with your uploaded image names after downloading
+// Example:
+// p1.src="photo1.jpg";
+
+document.getElementById("p1").src="photo1.jpg";
+document.getElementById("p2").src="photo2.jpg";
+document.getElementById("p3").src="photo3.jpg";
+document.getElementById("p4").src="photo4.jpg";
+document.getElementById("p5").src="photo5.jpg";
+
+// Romantic Letter
+const text=`My Dearest Jitasmita ❤️
+
+One month may seem small to the world,
+but to me it has been the most beautiful chapter of my life.
+
+Every smile of yours,
+every conversation,
+every little moment with you
+has become a memory I never want to lose.
+
+Thank you for making my world brighter,
+my heart happier,
+and my life more meaningful.
+
+No matter what happens,
+I'll always choose you.
+
+Happy 1st Month Anniversary,
+My Princess ❤️
+
+I Love You Forever.`;
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("letter").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,45);
+
+}
+
+}
+
+function openGift(){
+
+document.querySelector(".gift").style.display="none";
+
+document.querySelector(".subtitle").style.display="none";
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("music").play();
+
+typeWriter();
+
+releasePhotos();
+
+createHearts();
+
+createPetals();
+
+createSparkles();
+
+}
+
+// Photo Animation
+
+function releasePhotos(){
+
+const photos=document.querySelectorAll(".photo");
+
+photos.forEach((img,index)=>{
+
+setTimeout(()=>{
+
+img.style.opacity=1;
+
+img.style.transition="2s";
+
+img.style.left=(10+index*18)+"%";
+
+img.style.top=(Math.random()*120)+"px";
+
+img.style.transform=`rotate(${Math.random()*30-15}deg) scale(1.05)`;
+
+},index*700);
+
+});
+
+}// ================= HEARTS =================
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="100vh";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.animation="heartFloat 6s linear forwards";
+heart.style.zIndex="999";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},250);
+
+}
+
+// ================= ROSE PETALS =================
+
+function createPetals(){
+
+setInterval(()=>{
+
+let petal=document.createElement("div");
+
+petal.innerHTML="🌹";
+
+petal.style.position="fixed";
+petal.style.left=Math.random()*100+"vw";
+petal.style.top="-50px";
+petal.style.fontSize="30px";
+petal.style.animation="petalFall 7s linear forwards";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>petal.remove(),7000);
+
+},700);
+
+}
+
+// ================= MAGIC SPARKLES =================
+
+function createSparkles(){
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="spark";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*5+"s";
+
+document.getElementById("sparkles").appendChild(s);
+
+}
+
+}
+
+// ================= FINAL SCREEN =================
+
+function showEnding(){
+
+document.getElementById("final").style.display="block";
+
+fireworks();
+
+}
+
+// ================= FIREWORKS =================
+
+function fireworks(){
+
+setInterval(()=>{
+
+let fw=document.createElement("div");
+
+fw.innerHTML="✨🎆✨";
+
+fw.style.position="fixed";
+
+fw.style.left=Math.random()*90+"vw";
+
+fw.style.top=Math.random()*70+"vh";
+
+fw.style.fontSize="45px";
+
+fw.style.animation="explode 1.5s forwards";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>fw.remove(),1500);
+
+},600);
+
+}
+
+</script>
+
+<style>
+
+@keyframes heartFloat{
+
+0%{
+transform:translateY(0) scale(.5);
+opacity:1;
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.6);
+
+opacity:0;
+
+}
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+
+}
+
+100%{
+
+transform:translateY(120vh) rotate(720deg);
+
+}
+
+}
+
+@keyframes explode{
+
+0%{
+
+transform:scale(.3);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(2);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</body>
+</html><!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Happy 1st Month Anniversary ❤️</title> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet"> <style> *{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; } body{ background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4); overflow:hidden; height:100vh; display:flex; justify-content:center; align-items:center; color:white; } #bg{ position:fixed; width:100%; height:100%; background: radial-gradient(circle at top,#ffb6c1,transparent 40%), radial-gradient(circle at bottom,#ff69b4,transparent 50%); z-index:-2; } #sparkles{ position:fixed; width:100%; height:100%; overflow:hidden; z-index:-1; } .spark{ position:absolute; width:4px; height:4px; background:white; border-radius:50%; animation:twinkle 3s infinite; } @keyframes twinkle{ 0%{opacity:0;transform:scale(.5);} 50%{opacity:1;transform:scale(1.5);} 100%{opacity:0;transform:scale(.5);} } .container{ text-align:center; padding:20px; } h1{ font-family:'Great Vibes',cursive; font-size:55px; text-shadow:0 0 20px pink; } .subtitle{ margin-top:15px; font-size:20px; } .gift{ width:220px; height:220px; margin:40px auto; cursor:pointer; transition:.4s; animation:float 2s infinite; } @keyframes float{ 0%{transform:translateY(0);} 50%{transform:translateY(-12px);} 100%{transform:translateY(0);} } .gift img{ width:100%; } #message{ display:none; padding:30px; animation:fade 2s; } @keyframes fade{ from{opacity:0;} to{opacity:1;} } .typewriter{ font-size:22px; line-height:1.8; white-space:pre-line; } #photos{ position:relative; width:100%; height:350px; margin-top:30px; } .photo{ position:absolute; width:170px; height:220px; border-radius:18px; border:6px solid white; object-fit:cover; box-shadow:0 0 30px rgba(255,255,255,.8); opacity:0; } button{ margin-top:30px; padding:15px 40px; border:none; border-radius:40px; background:#ff1493; color:white; font-size:20px; cursor:pointer; box-shadow:0 0 20px hotpink; } button:hover{ transform:scale(1.05); } .final{ margin-top:35px; font-size:40px; font-family:'Great Vibes',cursive; display:none; animation:fade 3s; } </style> </head> <body> <div id="bg"></div> <div id="sparkles"></div> <div class="container"> <h1>Anant ❤️ Jitasmita</h1> <p class="subtitle"> Together since 5 June ❤️ </p> <div class="gift" onclick="openGift()"> <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"> </div> <p>🎁 Tap the Gift to Open My Heart 🎁</p> <div id="message"> <h2>Happy 1st Month Anniversary ❤️</h2> <p class="typewriter" id="letter"></p> <div id="photos"> <img class="photo" id="p1"> <img class="photo" id="p2"> <img class="photo" id="p3"> <img class="photo" id="p4"> <img class="photo" id="p5"> </div> <button onclick="showEnding()"> Open My Heart ❤️ </button> <div class="final" id="final"> Forever Yours,<br> <b>Anant ❤️</b> </div> </div> <audio id="music" loop> <source src="until-i-found-you.mp3" type="audio/mpeg"> </audio>
